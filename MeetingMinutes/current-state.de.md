@@ -1,8 +1,8 @@
 ---
 title: "Translation Handling Initiative - Aktueller Stand"
-last_updated: "2026-11-13"
-weekly_minutes_included_through: "2026-11-13"
-transcripts_included_through: "2026-11-13"
+last_updated: "2026-11-20"
+weekly_minutes_included_through: "2026-11-20"
+transcripts_included_through: "2026-11-20"
 external_status_checked_through: "2026-10-30"
 ---
 
@@ -15,7 +15,7 @@ Knowledge metadata. Do not edit it directly.
 
 [Englische Fassung](https://notes.typo3.org/s/RhkYPguwb) · [Übersicht der Sitzungsprotokolle](https://notes.typo3.org/s/f3ae8fZSD) · [Hinweise zur Pflege dieses Dokuments][cs7]
 
-**Stand dieser Fassung:** Die Inhalte wurden zuletzt am 13. November 2026 aktualisiert. Berücksichtigt sind geprüfte Sitzungsprotokolle und Transkripte bis einschließlich 13. November 2026. Die beschriebenen Core-Codepfade und die erfassten externen Patch- und Issue-Stände wurden zuletzt am 30. Oktober 2026 geprüft. Sofern ein Eintrag keinen späteren eigenen Prüfzeitpunkt nennt, sind die Angaben zu Patches und Reviews mit diesem Stichtag zu lesen.
+**Stand dieser Fassung:** Die Inhalte wurden zuletzt am 20. November 2026 aktualisiert. Berücksichtigt sind geprüfte Sitzungsprotokolle und Transkripte bis einschließlich 20. November 2026. Die beschriebenen Core-Codepfade und die erfassten externen Patch- und Issue-Stände wurden zuletzt am 30. Oktober 2026 geprüft. Sofern ein Eintrag keinen späteren eigenen Prüfzeitpunkt nennt, sind die Angaben zu Patches und Reviews mit diesem Stichtag zu lesen.
 
 Dies ist die deutsche Fassung der kanonischen Beschreibung des aktuellen Verständnisses, der Vision und der Arbeit der Translation Handling Initiative. Sie erläutert, warum die Initiative am Translation Handling arbeitet, welche Erkenntnisse ihre Forschung erbracht hat, welche Richtung sie derzeit verfolgt, welche Ansätze sie untersucht und welche Entscheidungen weiterhin offen sind.
 
@@ -428,7 +428,26 @@ brauchen unterscheidbare Semantik; ein neuer Zustand, ein Unterdrückungsfeld
 oder eine ausschließliche Workspace-Lösung sind nicht ausgewählt. Dies begrenzt
 den vorläufigen Ansatz, ohne ihn zu beschließen oder zu verwerfen.
 
-`languageMode: overlays/free` ([97535][cs24]) wurde gegenüber `fallbackType: connected` bevorzugt, nicht beschlossen. Floating Records sollen sichtbar bleiben. Ob `0` die Kette beendet und wie Seiten, Records und Extbase damit umgehen, muss geprüft werden. Für 94510 wurden ein Important-Changelog und Workspaces als mögliche Übergangshilfe angefragt, kein Backport beschlossen.
+`languageMode: overlays/free` ([97535][cs24])
+wurde gegenüber `fallbackType: connected` bevorzugt, nicht beschlossen. Beim
+getesteten Content-Overlay entschied die erste vorhandene Übersetzung: War sie
+ausgeblendet, wurde nichts ausgegeben. Fehlende oder gelöschte Übersetzungen
+wurden übersprungen. Bei Seiten konnte dagegen selbst die URL der ausgeblendeten
+Übersetzung eine Fallback-Seite liefern. Empfohlen wird, diese URL öffentlich
+weder zu verlinken noch für Fallback zu nutzen. Eine URL mit dem Slug der
+sichtbaren Fallback-Seite unter dem angeforderten Sprachpräfix kann dagegen
+für regionale Sites sinnvoll sein. Die Backend-Vorschau ist getrennt zu betrachten.
+
+In den getesteten Content-Ketten wurden positive IDs der Reihe nach versucht,
+`0` erst am Ende und nur, wenn enthalten. Ob die Position von `0` maßgeblich
+sein soll, ist offen; Routing und andere Abfragepfade sind getrennt zu prüfen.
+Floating Records sollen sichtbar bleiben. In `free` sollte das ungenutzte
+Kettenfeld ausgeblendet werden, ohne gespeicherte Werte zu löschen. Der
+Hilfetext in `overlays` sollte unabhängig davon erklären, dass die Default
+Language in der Kette ihre Originalinhalte als Fallback erlaubt.
+
+Für 94510 wurden ein Important-Changelog und Workspaces als mögliche
+Übergangshilfe angefragt, kein Backport beschlossen.
 
 **Offene Fragen:**
 
@@ -579,7 +598,7 @@ Pfaden sind damit nicht umgesetzt.
 
 ## Laufende Core-Arbeit
 
-Gesamtabgleich: 30.10.2026. Am 13.11.2026 wurden die Meeting-Changes und 93028 nachgeprüft. WIP hat Vorrang; negative Votes, offene Kommentare oder Konflikte erfordern Nacharbeit. Mergefähigkeit ist keine Submit-Freigabe.
+Gesamtabgleich: 30.10.2026. Am 13.11. wurden die Meeting-Changes und 93028 nachgeprüft, am 20.11. die Changes 97455 und 97535. WIP hat Vorrang; negative Votes, offene Kommentare oder Konflikte erfordern Nacharbeit. Mergefähigkeit ist keine Submit-Freigabe.
 
 ### In Arbeit (WIP)
 
@@ -591,7 +610,7 @@ Gesamtabgleich: 30.10.2026. Am 13.11.2026 wurden die Meeting-Changes und 93028 n
 | [Gerrit 93819](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93819) | 15; 14.3 geplant | PS2; WIP; CR `-1`; CI `+1`; 1 | **Ja** | Move-Guard erfasst direkte Sprachwechsel nicht. Verlustfreie DataHandler-Validierung vorgeschlagen. |
 | [Forge 110328](https://forge.typo3.org/issues/110328) und [Gerrit 95042](https://review.typo3.org/c/Packages/TYPO3.CMS/+/95042) | TYPO3 v15. | Patch Set 1; `[WIP]`; CI `+1`; keine ungelösten Kommentare. | **Ja** | Beschränkt auswählbare Translation Parents, um doppelte oder strukturell ungültige Zuordnungen zu verhindern. Der Patch ist kein implementierter Fix. |
 | [Forge 110330](https://forge.typo3.org/issues/110330) und [Gerrit 95043](https://review.typo3.org/c/Packages/TYPO3.CMS/+/95043) | TYPO3 v15. | Patch Set 1; `[WIP]`; CI `+1`; keine ungelösten Kommentare. | **Ja** | Verbirgt Connected Mode, wenn die Quelle keine Default-Language-Beziehung herstellen kann. Eine Free-Mode-Quelle kann die fehlende Verbindung nicht erzeugen. Das aktuelle Patch Set muss vor weiteren Reviews rebased werden. |
-| [Gerrit 97455](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455) | 15 | PS5; WIP; CI `-1`; 0 | Nein | Offene Alternative `fallbackType: connected`; im Meeting nicht bevorzugt. |
+| [Gerrit 97455](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455) | 15 | PS7; WIP; CI `+1`; 0 | Nein | Offene Alternative `fallbackType: connected`; im Meeting nicht bevorzugt. |
 
 ### Review-Nacharbeit erforderlich
 
@@ -601,7 +620,7 @@ Gesamtabgleich: 30.10.2026. Am 13.11.2026 wurden die Meeting-Changes und 93028 n
 | [Gerrit 92777](https://review.typo3.org/c/Packages/TYPO3.CMS/+/92777) | 15; 14.3 geplant | PS10; CR `-1` / `+1`; CI `+1`; 2 | Nein | Effektive Zielsprache statt Quellsprache prüfen. Regeln für Storage Folder und `pid=0` offen. |
 | [Gerrit 93063](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93063) | 15; 14.3 geplant | PS9; CR `-1`; CI `+1`; 0 | Nein | Diagnose verwaister Übersetzungen; Prävention und Reparatur sind separate Vorschläge. |
 | [Gerrit 93752](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93752) | 15; 14.3 geplant | PS6; CR `-1`; CI `+1`; 1 | **Ja** | Zielsprache und Zugriffsprüfung vor Kindkopien; keine weiteren Übersetzungen beim Einfügen. Review offen. |
-| [Gerrit 97535][cs24] | 15 | PS1; CI `-1`; 0 | Nein | Vorgeschlagenes `languageMode: overlays/free`; Reihenfolge von `0`, Sichtbarkeit und Migration offen. |
+| [Gerrit 97535][cs24], [Forge 111386](https://forge.typo3.org/issues/111386) (Under Review) | 15 | PS5; CI `+1`; 2 | Nein | Vorgeschlagenes `languageMode: overlays/free`; Soll-Reihenfolge von `0`, Sichtbarkeit und Migration offen. |
 
 ### Review ausstehend
 
@@ -731,7 +750,12 @@ Dies ist die aus heutiger Sicht sinnvollste Abfolge von Aktivitäten der Initiat
 
 ## Evidenzbasis und Pflege
 
-Die geprüfte Meetingbasis reicht bis 13.11.2026, einschließlich 21./28. August. Der [Gesamtabgleich vom 30.10.](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/reviews/2026-10-30-freshness.md) umfasste 55 Gerrit-Changes, Forge, dbdoctor und statische Core-Prüfungen. Am 13.11. wurden nur Meeting-Changes, 93028 und zugehörige Issues geprüft. Die [T3DD26-Präsentation](https://content.eric-harrer.de/t3dd26/) bleibt konzeptioneller Hintergrund.
+Der [Gesamtabgleich vom 30.10.2026](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/reviews/2026-10-30-freshness.md)
+umfasste 55 Gerrit-Changes, Forge, dbdoctor und statische Core-Prüfungen.
+Danach wurden gezielt nachgeprüft: am 13.11. Meeting-Changes, 93028 und
+zugehörige Issues, am 20.11. die Changes 97455 und 97535 sowie Forge 111386.
+Die [T3DD26-Präsentation](https://content.eric-harrer.de/t3dd26/) bleibt
+konzeptioneller Hintergrund.
 
 Für das aktuelle Language-All-Inventar stellt der [Human Review
 Explorer](https://content.eric-harrer.de/t3thi/reviews/95619/) direkte und
@@ -758,6 +782,7 @@ Zentrale Primärquellen sind:
 | Jüngster Prototyp und redaktioneller Workflow | [23.10.2026](https://notes.typo3.org/s/TXqazBh8D3) |
 | Versteckte Entwürfe versus Auslassung; eigene Kinder versus geteilte Synchronisierungsziele | [30.10.2026](https://notes.typo3.org/s/8Dua37LZux) |
 | Fallback, Sprachwechsel und Kopierziele | [13.11.2026](https://notes.typo3.org/s/WWW9W-C8js) |
+| Fallback für Inhalte und Seiten, Sichtbarkeit und Rolle von `0` | [20.11.2026](https://notes.typo3.org/s/wwxW_BWCHk) |
 
 Zukünftige Aktualisierungen müssen den [Pflegehinweisen für den Current State][cs7] folgen. Die zentrale Regel lautet:
 

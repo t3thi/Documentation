@@ -2,7 +2,7 @@
 id: topic:current-core-work
 title: "Aktuelle Core-Arbeit"
 language: de
-updated: "2026-11-13"
+updated: "2026-11-20"
 knowledge:
   - K-000013
   - K-000015
@@ -29,9 +29,9 @@ history:
 decisions:
   - D-000002
 translation_of: topic:current-core-work
-source_updated: "2026-11-13"
+source_updated: "2026-11-20"
 translation_reviewed_at: "2026-08-14"
-source_digest: "sha256:38f80bb97ae74f07b19b5a2f55f700a66a4980ad8d9fa1fe33109bee57509bda"
+source_digest: "sha256:ffbdef142e965e8522a3384125eccae34fbb2920efc563fd9253899e319487ab"
 ---
 
 # Aktuelle Core-Arbeit
@@ -159,7 +159,7 @@ Pfaden sind damit nicht umgesetzt.
 
 ## Laufende Core-Arbeit
 
-Gesamtabgleich: 30.10.2026. Am 13.11.2026 wurden die Meeting-Changes und 93028 nachgeprüft. WIP hat Vorrang; negative Votes, offene Kommentare oder Konflikte erfordern Nacharbeit. Mergefähigkeit ist keine Submit-Freigabe.
+Gesamtabgleich: 30.10.2026. Am 13.11. wurden die Meeting-Changes und 93028 nachgeprüft, am 20.11. die Changes 97455 und 97535. WIP hat Vorrang; negative Votes, offene Kommentare oder Konflikte erfordern Nacharbeit. Mergefähigkeit ist keine Submit-Freigabe.
 
 ### In Arbeit (WIP)
 
@@ -171,7 +171,7 @@ Gesamtabgleich: 30.10.2026. Am 13.11.2026 wurden die Meeting-Changes und 93028 n
 | [Gerrit 93819](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93819) | 15; 14.3 geplant | PS2; WIP; CR `-1`; CI `+1`; 1 | **Ja** | Move-Guard erfasst direkte Sprachwechsel nicht. Verlustfreie DataHandler-Validierung vorgeschlagen. |
 | [Forge 110328](https://forge.typo3.org/issues/110328) und [Gerrit 95042](https://review.typo3.org/c/Packages/TYPO3.CMS/+/95042) | TYPO3 v15. | Patch Set 1; `[WIP]`; CI `+1`; keine ungelösten Kommentare. | **Ja** | Beschränkt auswählbare Translation Parents, um doppelte oder strukturell ungültige Zuordnungen zu verhindern. Der Patch ist kein implementierter Fix. |
 | [Forge 110330](https://forge.typo3.org/issues/110330) und [Gerrit 95043](https://review.typo3.org/c/Packages/TYPO3.CMS/+/95043) | TYPO3 v15. | Patch Set 1; `[WIP]`; CI `+1`; keine ungelösten Kommentare. | **Ja** | Verbirgt Connected Mode, wenn die Quelle keine Default-Language-Beziehung herstellen kann. Eine Free-Mode-Quelle kann die fehlende Verbindung nicht erzeugen. Das aktuelle Patch Set muss vor weiteren Reviews rebased werden. |
-| [Gerrit 97455](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455) | 15 | PS5; WIP; CI `-1`; 0 | Nein | Offene Alternative `fallbackType: connected`; im Meeting nicht bevorzugt. |
+| [Gerrit 97455](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455) | 15 | PS7; WIP; CI `+1`; 0 | Nein | Offene Alternative `fallbackType: connected`; im Meeting nicht bevorzugt. |
 
 ### Review-Nacharbeit erforderlich
 
@@ -181,7 +181,7 @@ Gesamtabgleich: 30.10.2026. Am 13.11.2026 wurden die Meeting-Changes und 93028 n
 | [Gerrit 92777](https://review.typo3.org/c/Packages/TYPO3.CMS/+/92777) | 15; 14.3 geplant | PS10; CR `-1` / `+1`; CI `+1`; 2 | Nein | Effektive Zielsprache statt Quellsprache prüfen. Regeln für Storage Folder und `pid=0` offen. |
 | [Gerrit 93063](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93063) | 15; 14.3 geplant | PS9; CR `-1`; CI `+1`; 0 | Nein | Diagnose verwaister Übersetzungen; Prävention und Reparatur sind separate Vorschläge. |
 | [Gerrit 93752](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93752) | 15; 14.3 geplant | PS6; CR `-1`; CI `+1`; 1 | **Ja** | Zielsprache und Zugriffsprüfung vor Kindkopien; keine weiteren Übersetzungen beim Einfügen. Review offen. |
-| [Gerrit 97535](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97535) | 15 | PS1; CI `-1`; 0 | Nein | Vorgeschlagenes `languageMode: overlays/free`; Reihenfolge von `0`, Sichtbarkeit und Migration offen. |
+| [Gerrit 97535](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97535), [Forge 111386](https://forge.typo3.org/issues/111386) (Under Review) | 15 | PS5; CI `+1`; 2 | Nein | Vorgeschlagenes `languageMode: overlays/free`; Soll-Reihenfolge von `0`, Sichtbarkeit und Migration offen. |
 
 ### Review ausstehend
 

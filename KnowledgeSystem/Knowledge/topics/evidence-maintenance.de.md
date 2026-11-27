@@ -2,7 +2,7 @@
 id: topic:evidence-maintenance
 title: "Nächste Schritte, Evidenz und Pflege"
 language: de
-updated: "2026-11-13"
+updated: "2026-11-20"
 knowledge:
   - K-000005
   - K-000006
@@ -28,9 +28,9 @@ history:
 decisions:
   - D-000001
 translation_of: topic:evidence-maintenance
-source_updated: "2026-11-13"
+source_updated: "2026-11-20"
 translation_reviewed_at: "2026-08-14"
-source_digest: "sha256:d1d3d2e71927d5f31c1352caa0c4d24bb2cbcbb78d72db8eeb9d5b84b73e0d3b"
+source_digest: "sha256:6b34a1dd035f80b7da23b73d643a1887da479580af77180959b53ad25063e2f4"
 ---
 
 # Nächste Schritte, Evidenz und Pflege
@@ -63,7 +63,12 @@ Dies ist die aus heutiger Sicht sinnvollste Abfolge von Aktivitäten der Initiat
 
 ## Evidenzbasis und Pflege
 
-Die geprüfte Meetingbasis reicht bis 13.11.2026, einschließlich 21./28. August. Der [Gesamtabgleich vom 30.10.](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/reviews/2026-10-30-freshness.md) umfasste 55 Gerrit-Changes, Forge, dbdoctor und statische Core-Prüfungen. Am 13.11. wurden nur Meeting-Changes, 93028 und zugehörige Issues geprüft. Die [T3DD26-Präsentation](https://content.eric-harrer.de/t3dd26/) bleibt konzeptioneller Hintergrund.
+Der [Gesamtabgleich vom 30.10.2026](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/reviews/2026-10-30-freshness.md)
+umfasste 55 Gerrit-Changes, Forge, dbdoctor und statische Core-Prüfungen.
+Danach wurden gezielt nachgeprüft: am 13.11. Meeting-Changes, 93028 und
+zugehörige Issues, am 20.11. die Changes 97455 und 97535 sowie Forge 111386.
+Die [T3DD26-Präsentation](https://content.eric-harrer.de/t3dd26/) bleibt
+konzeptioneller Hintergrund.
 
 Für das aktuelle Language-All-Inventar stellt der [Human Review
 Explorer](https://content.eric-harrer.de/t3thi/reviews/95619/) direkte und
@@ -90,6 +95,7 @@ Zentrale Primärquellen sind:
 | Jüngster Prototyp und redaktioneller Workflow | [23.10.2026](https://notes.typo3.org/s/TXqazBh8D3) |
 | Versteckte Entwürfe versus Auslassung; eigene Kinder versus geteilte Synchronisierungsziele | [30.10.2026](https://notes.typo3.org/s/8Dua37LZux) |
 | Fallback, Sprachwechsel und Kopierziele | [13.11.2026](https://notes.typo3.org/s/WWW9W-C8js) |
+| Fallback für Inhalte und Seiten, Sichtbarkeit und Rolle von `0` | [20.11.2026](https://notes.typo3.org/s/wwxW_BWCHk) |
 
 Zukünftige Aktualisierungen müssen den [Pflegehinweisen für den Current State](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/current-state-maintenance.md) folgen. Die zentrale Regel lautet:
 

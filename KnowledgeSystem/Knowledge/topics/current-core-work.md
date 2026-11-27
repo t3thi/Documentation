@@ -2,7 +2,7 @@
 id: topic:current-core-work
 title: "Current Core Work"
 language: en
-updated: "2026-11-13"
+updated: "2026-11-20"
 knowledge:
   - K-000013
   - K-000015
@@ -147,7 +147,7 @@ synthetic-value removal elsewhere remain open, not completed by this fix.
 
 ## Current Core Work
 
-Full audit: 2026-10-30. The meeting changes and 93028 were rechecked on 2026-11-13. WIP takes precedence; negative votes, unresolved comments or conflicts require action. Mergeability is not submit approval.
+Full audit: 2026-10-30. Meeting changes and 93028 were rechecked on 2026-11-13; 97455 and 97535 on 2026-11-20. WIP takes precedence; negative votes, unresolved comments or conflicts require action. Mergeability is not submit approval.
 
 ### Work in progress (WIP)
 
@@ -159,7 +159,7 @@ Full audit: 2026-10-30. The meeting changes and 93028 were rechecked on 2026-11-
 | [Gerrit 93819](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93819) | 15; 14.3 intended | PS2; WIP; CR `-1`; CI `+1`; 1 | **Yes** | Move guard misses direct language changes. Lossless DataHandler validation is proposed. |
 | [Forge 110328](https://forge.typo3.org/issues/110328) and [Gerrit 95042](https://review.typo3.org/c/Packages/TYPO3.CMS/+/95042) | TYPO3 v15. | Patch set 1; `[WIP]`; CI `+1`; no unresolved comments. | **Yes** | Restricts selectable translation parents to prevent duplicate or structurally invalid assignments. The patch is not an implemented fix. |
 | [Forge 110330](https://forge.typo3.org/issues/110330) and [Gerrit 95043](https://review.typo3.org/c/Packages/TYPO3.CMS/+/95043) | TYPO3 v15. | Patch set 1; `[WIP]`; CI `+1`; no unresolved comments. | **Yes** | Hides Connected Mode when the source cannot establish a Default-Language relation. A Free-Mode source cannot create the missing connection. The current revision must be rebased before review can progress. |
-| [Gerrit 97455](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455) | 15 | PS5; WIP; CI `-1`; 0 | No | Open `fallbackType: connected` alternative; not preferred at the meeting. |
+| [Gerrit 97455](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455) | 15 | PS7; WIP; CI `+1`; 0 | No | Open `fallbackType: connected` alternative; not preferred at the meeting. |
 
 ### Review action required
 
@@ -169,7 +169,7 @@ Full audit: 2026-10-30. The meeting changes and 93028 were rechecked on 2026-11-
 | [Gerrit 92777](https://review.typo3.org/c/Packages/TYPO3.CMS/+/92777) | 15; 14.3 intended | PS10; CR `-1` / `+1`; CI `+1`; 2 | No | Validate effective target language, not source language. Storage-folder and `pid=0` rules remain open. |
 | [Gerrit 93063](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93063) | 15; 14.3 intended | PS9; CR `-1`; CI `+1`; 0 | No | Orphan diagnostics; prevention and repair are separate proposals. |
 | [Gerrit 93752](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93752) | 15; 14.3 intended | PS6; CR `-1`; CI `+1`; 1 | **Yes** | Target language and access are checked before child copying; translations are not copied along. Review remains open. |
-| [Gerrit 97535](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97535) | 15 | PS1; CI `-1`; 0 | No | Proposed `languageMode: overlays/free`; ordering of `0`, visibility and migration remain open. |
+| [Gerrit 97535](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97535), [Forge 111386](https://forge.typo3.org/issues/111386) (Under Review) | 15 | PS5; CI `+1`; 2 | No | Proposed `languageMode: overlays/free`; intended `0` ordering, visibility and migration remain open. |
 
 ### Awaiting review
 

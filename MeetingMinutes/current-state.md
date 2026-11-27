@@ -1,8 +1,8 @@
 ---
 title: "Translation Handling Initiative - Current State"
-last_updated: "2026-11-13"
-weekly_minutes_included_through: "2026-11-13"
-transcripts_included_through: "2026-11-13"
+last_updated: "2026-11-20"
+weekly_minutes_included_through: "2026-11-20"
+transcripts_included_through: "2026-11-20"
 external_status_checked_through: "2026-10-30"
 ---
 
@@ -15,7 +15,7 @@ Knowledge metadata. Do not edit it directly.
 
 [Deutsche Fassung](https://notes.typo3.org/s/7bbwd73t2h) · [Meeting minutes overview](https://notes.typo3.org/s/f3ae8fZSD) · [How to maintain this document][cs7]
 
-**Status of this edition:** The content was last updated on 13 November 2026. It includes reviewed meeting minutes and transcripts through 13 November 2026. The documented Core paths and recorded external patch and issue states were last checked on 30 October 2026. Unless an entry names a later individual verification date, patch and review statuses should be read as of that date.
+**Status of this edition:** The content was last updated on 20 November 2026. It includes reviewed meeting minutes and transcripts through 20 November 2026. The documented Core paths and recorded external patch and issue states were last checked on 30 October 2026. Unless an entry names a later individual verification date, patch and review statuses should be read as of that date.
 
 This is the canonical description of the Translation Handling Initiative's current understanding, vision and work. It explains why the initiative works on translation handling, what its research has established, which direction it currently sees, which approaches it is investigating and which decisions remain open.
 
@@ -408,7 +408,26 @@ and unfinished translation both need representation; no new state, suppression
 field or Workspaces-only solution has been selected. This constrains the
 tentative proposal rather than adopting or rejecting it.
 
-`languageMode: overlays/free` ([97535][cs24]) was preferred over `fallbackType: connected`, not adopted. Floating records should remain visible. Whether `0` terminates the chain and how pages, records and Extbase handle it require testing. The 94510 review requests an Important changelog and suggests Workspaces as a workaround; no backport was decided.
+`languageMode: overlays/free` ([97535][cs24])
+was preferred over `fallbackType: connected`, not adopted. In the tested
+content overlay, the first existing translation determined the result:
+if hidden, nothing rendered. Missing or deleted translations let the search
+continue. Public page resolution could skip a hidden translation and return
+a fallback even at the hidden translation's own URL. The recommendation is
+to neither link to that URL publicly nor serve fallback through it. A URL
+using a visible fallback slug under the requested language prefix is a
+separate, useful case for regional sites. Backend preview is separate too.
+
+In the tested content chains, positive IDs were tried in order and `0`, if
+included, was used last. Whether `0` should be positional remains open;
+routing and other query paths need separate validation. Floating records
+should remain visible. The form should hide the unused chain field in
+`free` without deleting saved values. Separately, help text in `overlays`
+should explain that adding the default language allows its original content
+to appear as fallback.
+
+The 94510 review requests an Important changelog and suggests Workspaces as
+a workaround; no backport was decided.
 
 **Open questions:**
 
@@ -551,7 +570,7 @@ synthetic-value removal elsewhere remain open, not completed by this fix.
 
 ## Current Core Work
 
-Full audit: 2026-10-30. The meeting changes and 93028 were rechecked on 2026-11-13. WIP takes precedence; negative votes, unresolved comments or conflicts require action. Mergeability is not submit approval.
+Full audit: 2026-10-30. Meeting changes and 93028 were rechecked on 2026-11-13; 97455 and 97535 on 2026-11-20. WIP takes precedence; negative votes, unresolved comments or conflicts require action. Mergeability is not submit approval.
 
 ### Work in progress (WIP)
 
@@ -563,7 +582,7 @@ Full audit: 2026-10-30. The meeting changes and 93028 were rechecked on 2026-11-
 | [Gerrit 93819](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93819) | 15; 14.3 intended | PS2; WIP; CR `-1`; CI `+1`; 1 | **Yes** | Move guard misses direct language changes. Lossless DataHandler validation is proposed. |
 | [Forge 110328](https://forge.typo3.org/issues/110328) and [Gerrit 95042](https://review.typo3.org/c/Packages/TYPO3.CMS/+/95042) | TYPO3 v15. | Patch set 1; `[WIP]`; CI `+1`; no unresolved comments. | **Yes** | Restricts selectable translation parents to prevent duplicate or structurally invalid assignments. The patch is not an implemented fix. |
 | [Forge 110330](https://forge.typo3.org/issues/110330) and [Gerrit 95043](https://review.typo3.org/c/Packages/TYPO3.CMS/+/95043) | TYPO3 v15. | Patch set 1; `[WIP]`; CI `+1`; no unresolved comments. | **Yes** | Hides Connected Mode when the source cannot establish a Default-Language relation. A Free-Mode source cannot create the missing connection. The current revision must be rebased before review can progress. |
-| [Gerrit 97455](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455) | 15 | PS5; WIP; CI `-1`; 0 | No | Open `fallbackType: connected` alternative; not preferred at the meeting. |
+| [Gerrit 97455](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455) | 15 | PS7; WIP; CI `+1`; 0 | No | Open `fallbackType: connected` alternative; not preferred at the meeting. |
 
 ### Review action required
 
@@ -573,7 +592,7 @@ Full audit: 2026-10-30. The meeting changes and 93028 were rechecked on 2026-11-
 | [Gerrit 92777](https://review.typo3.org/c/Packages/TYPO3.CMS/+/92777) | 15; 14.3 intended | PS10; CR `-1` / `+1`; CI `+1`; 2 | No | Validate effective target language, not source language. Storage-folder and `pid=0` rules remain open. |
 | [Gerrit 93063](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93063) | 15; 14.3 intended | PS9; CR `-1`; CI `+1`; 0 | No | Orphan diagnostics; prevention and repair are separate proposals. |
 | [Gerrit 93752](https://review.typo3.org/c/Packages/TYPO3.CMS/+/93752) | 15; 14.3 intended | PS6; CR `-1`; CI `+1`; 1 | **Yes** | Target language and access are checked before child copying; translations are not copied along. Review remains open. |
-| [Gerrit 97535][cs24] | 15 | PS1; CI `-1`; 0 | No | Proposed `languageMode: overlays/free`; ordering of `0`, visibility and migration remain open. |
+| [Gerrit 97535][cs24], [Forge 111386](https://forge.typo3.org/issues/111386) (Under Review) | 15 | PS5; CI `+1`; 2 | No | Proposed `languageMode: overlays/free`; intended `0` ordering, visibility and migration remain open. |
 
 ### Awaiting review
 
@@ -700,7 +719,11 @@ These are the initiative's current best sequence of activities, not a committed 
 
 ## Evidence basis and maintenance
 
-The reviewed meeting basis runs through 2026-11-13, including August 21/28. The [2026-10-30 full audit](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/reviews/2026-10-30-freshness.md) covered 55 Gerrit changes, Forge, dbdoctor and static Core checks. On 2026-11-13 only meeting changes, 93028 and related issues were checked. The [T3DD26 presentation](https://content.eric-harrer.de/t3dd26/) remains conceptual background.
+The [2026-10-30 full audit](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/reviews/2026-10-30-freshness.md)
+covered 55 Gerrit changes, Forge, dbdoctor and static Core checks. Later checks
+were focused: meeting changes, 93028 and related issues on 2026-11-13; 97455,
+97535 and Forge 111386 on 2026-11-20. The [T3DD26 presentation](https://content.eric-harrer.de/t3dd26/)
+remains conceptual background.
 
 For the current Language-All inventory, the [Human Review
 Explorer](https://content.eric-harrer.de/t3thi/reviews/95619/) exposes direct
@@ -725,6 +748,7 @@ Key primary evidence anchors are:
 | Latest prototype and editorial workflow | [2026-10-23](https://notes.typo3.org/s/TXqazBh8D3) |
 | Hidden drafts versus intentional omission; owned-child versus shared-target synchronization | [2026-10-30](https://notes.typo3.org/s/8Dua37LZux) |
 | Fallback, language changes and copy targets | [2026-11-13](https://notes.typo3.org/s/WWW9W-C8js) |
+| Content and page fallback, visibility and the role of `0` | [2026-11-20](https://notes.typo3.org/s/wwxW_BWCHk) |
 
 Future updates must follow the [Current State maintenance instructions][cs7]. The key rule is:
 

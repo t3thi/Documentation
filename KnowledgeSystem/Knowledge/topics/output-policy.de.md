@@ -2,22 +2,23 @@
 id: topic:output-policy
 title: "Output Policy"
 language: de
-updated: "2026-11-13"
+updated: "2026-11-20"
 knowledge:
   - K-000013
   - K-000014
   - K-000020
   - K-000033
   - K-000041
+  - K-000044
 history:
   - K-000024
   - K-000025
 decisions:
   - D-000003
 translation_of: topic:output-policy
-source_updated: "2026-11-13"
+source_updated: "2026-11-20"
 translation_reviewed_at: "2026-08-14"
-source_digest: "sha256:cf770cd0ae269c6319e0af7343bd1656c217bc820f6c8f58c24c17fa2cfa4ba5"
+source_digest: "sha256:c93ede82ec80ee7e5ab89126a8fee1a5fcc4a6e7d4ebd5c37df2e78b9caa4402"
 ---
 
 # Output Policy
@@ -73,7 +74,26 @@ brauchen unterscheidbare Semantik; ein neuer Zustand, ein Unterdrückungsfeld
 oder eine ausschließliche Workspace-Lösung sind nicht ausgewählt. Dies begrenzt
 den vorläufigen Ansatz, ohne ihn zu beschließen oder zu verwerfen.
 
-`languageMode: overlays/free` ([97535](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97535)) wurde gegenüber `fallbackType: connected` bevorzugt, nicht beschlossen. Floating Records sollen sichtbar bleiben. Ob `0` die Kette beendet und wie Seiten, Records und Extbase damit umgehen, muss geprüft werden. Für 94510 wurden ein Important-Changelog und Workspaces als mögliche Übergangshilfe angefragt, kein Backport beschlossen.
+`languageMode: overlays/free` ([97535](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97535))
+wurde gegenüber `fallbackType: connected` bevorzugt, nicht beschlossen. Beim
+getesteten Content-Overlay entschied die erste vorhandene Übersetzung: War sie
+ausgeblendet, wurde nichts ausgegeben. Fehlende oder gelöschte Übersetzungen
+wurden übersprungen. Bei Seiten konnte dagegen selbst die URL der ausgeblendeten
+Übersetzung eine Fallback-Seite liefern. Empfohlen wird, diese URL öffentlich
+weder zu verlinken noch für Fallback zu nutzen. Eine URL mit dem Slug der
+sichtbaren Fallback-Seite unter dem angeforderten Sprachpräfix kann dagegen
+für regionale Sites sinnvoll sein. Die Backend-Vorschau ist getrennt zu betrachten.
+
+In den getesteten Content-Ketten wurden positive IDs der Reihe nach versucht,
+`0` erst am Ende und nur, wenn enthalten. Ob die Position von `0` maßgeblich
+sein soll, ist offen; Routing und andere Abfragepfade sind getrennt zu prüfen.
+Floating Records sollen sichtbar bleiben. In `free` sollte das ungenutzte
+Kettenfeld ausgeblendet werden, ohne gespeicherte Werte zu löschen. Der
+Hilfetext in `overlays` sollte unabhängig davon erklären, dass die Default
+Language in der Kette ihre Originalinhalte als Fallback erlaubt.
+
+Für 94510 wurden ein Important-Changelog und Workspaces als mögliche
+Übergangshilfe angefragt, kein Backport beschlossen.
 
 **Offene Fragen:**
 

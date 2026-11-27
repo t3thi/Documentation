@@ -404,3 +404,5 @@ title: "Translation Handling Initiative - Team Meeting Minutes Overview"
 
 - [2026-11-13, 12:00 to 13:14 CET](https://notes.typo3.org/s/WWW9W-C8js)
     - <sup>Stability and Compliance Unit, Gerrit Review Preparation, Strict Fallback and Editorial Compatibility, Language Mode and Language Zero, Orphaned Translations, Connected Content Moves, and Copy Targets</sup>
+- [2026-11-20, 12:00 to 13:56 CET](https://notes.typo3.org/s/wwxW_BWCHk)
+    - <sup>Fallback Settings in the Proposed Language Modes, Hidden Versus Missing Content Translations, Public URLs for Hidden Page Translations, and Default-Language Fallback Order in Tests</sup>

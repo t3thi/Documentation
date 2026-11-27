@@ -2,7 +2,7 @@
 id: topic:evidence-maintenance
 title: "Next Steps, Evidence and Maintenance"
 language: en
-updated: "2026-11-13"
+updated: "2026-11-20"
 knowledge:
   - K-000005
   - K-000006
@@ -57,7 +57,11 @@ These are the initiative's current best sequence of activities, not a committed 
 
 ## Evidence basis and maintenance
 
-The reviewed meeting basis runs through 2026-11-13, including August 21/28. The [2026-10-30 full audit](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/reviews/2026-10-30-freshness.md) covered 55 Gerrit changes, Forge, dbdoctor and static Core checks. On 2026-11-13 only meeting changes, 93028 and related issues were checked. The [T3DD26 presentation](https://content.eric-harrer.de/t3dd26/) remains conceptual background.
+The [2026-10-30 full audit](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/reviews/2026-10-30-freshness.md)
+covered 55 Gerrit changes, Forge, dbdoctor and static Core checks. Later checks
+were focused: meeting changes, 93028 and related issues on 2026-11-13; 97455,
+97535 and Forge 111386 on 2026-11-20. The [T3DD26 presentation](https://content.eric-harrer.de/t3dd26/)
+remains conceptual background.
 
 For the current Language-All inventory, the [Human Review
 Explorer](https://content.eric-harrer.de/t3thi/reviews/95619/) exposes direct
@@ -82,6 +86,7 @@ Key primary evidence anchors are:
 | Latest prototype and editorial workflow | [2026-10-23](https://notes.typo3.org/s/TXqazBh8D3) |
 | Hidden drafts versus intentional omission; owned-child versus shared-target synchronization | [2026-10-30](https://notes.typo3.org/s/8Dua37LZux) |
 | Fallback, language changes and copy targets | [2026-11-13](https://notes.typo3.org/s/WWW9W-C8js) |
+| Content and page fallback, visibility and the role of `0` | [2026-11-20](https://notes.typo3.org/s/wwxW_BWCHk) |
 
 Future updates must follow the [Current State maintenance instructions](https://github.com/t3thi/Documentation/blob/main/KnowledgeSystem/Documentation/current-state-maintenance.md). The key rule is:
 

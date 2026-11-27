@@ -1,8 +1,8 @@
 version: 1
 publication:
-  last_updated: "2026-11-13"
-  reviewed_transcripts_through: "2026-11-13"
-  reviewed_minutes_through: "2026-11-13"
+  last_updated: "2026-11-20"
+  reviewed_transcripts_through: "2026-11-20"
+  reviewed_minutes_through: "2026-11-20"
   external_status_verified_through: "2026-10-30"
 
 sources:
@@ -1239,23 +1239,23 @@ sources:
     authority: external-current
     availability: repository
     status: open-review-action-required
-    observed_at: "2026-11-13"
-    revision: da022406fd4809f9f092afe66ea6e3d9d8d75271
+    observed_at: "2026-11-20"
+    revision: 02aafd49008cf5feb5d1392ed6d0249ef0399eb4
   gerrit:97455:
     type: gerrit
     url: https://review.typo3.org/c/Packages/TYPO3.CMS/+/97455
     authority: external-current
     availability: repository
     status: open-wip
-    observed_at: "2026-11-13"
-    revision: 50b6b4680de6a146f2d90a8cb076d952349705f7
+    observed_at: "2026-11-20"
+    revision: c4bc9e91c3aa85a69eeede2c49db44c939ad7134
   forge:111386:
     type: forge
     url: https://forge.typo3.org/issues/111386
     authority: external-current
     availability: repository
     status: under-review
-    observed_at: "2026-11-13"
+    observed_at: "2026-11-20"
   forge:108358:
     type: forge
     url: https://forge.typo3.org/issues/108358
@@ -1263,3 +1263,22 @@ sources:
     availability: repository
     status: under-review
     observed_at: "2026-11-13"
+
+  transcript:2026-11-20:
+    type: transcript
+    path: "Transcripts/2026-11-20 12-15-48 - Meeting der Initiative.txt"
+    authority: primary-retained-meeting-source
+    availability: local-restricted
+    sha256: sha256:d9e90bd7781d7cdf7e687821266931b138a3901a4c468fcf09a4b669e9a331ac
+    reason: Raw transcripts remain ignored restricted local evidence.
+  minutes:2026-11-20:
+    type: meeting-minutes
+    path: MeetingMinutes/Weekly/2026/11/20.md
+    url: https://notes.typo3.org/s/wwxW_BWCHk
+    authority: reviewed-meeting-projection
+    availability: repository
+    derived_from:
+      - transcript:2026-11-20
+    generated_with:
+      skill: skill:t3thi-meeting-minutes
+    review_status: reviewed

@@ -2,13 +2,14 @@
 id: topic:output-policy
 title: "Output Policy"
 language: en
-updated: "2026-11-13"
+updated: "2026-11-20"
 knowledge:
   - K-000013
   - K-000014
   - K-000020
   - K-000033
   - K-000041
+  - K-000044
 history:
   - K-000024
   - K-000025
@@ -62,7 +63,26 @@ and unfinished translation both need representation; no new state, suppression
 field or Workspaces-only solution has been selected. This constrains the
 tentative proposal rather than adopting or rejecting it.
 
-`languageMode: overlays/free` ([97535](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97535)) was preferred over `fallbackType: connected`, not adopted. Floating records should remain visible. Whether `0` terminates the chain and how pages, records and Extbase handle it require testing. The 94510 review requests an Important changelog and suggests Workspaces as a workaround; no backport was decided.
+`languageMode: overlays/free` ([97535](https://review.typo3.org/c/Packages/TYPO3.CMS/+/97535))
+was preferred over `fallbackType: connected`, not adopted. In the tested
+content overlay, the first existing translation determined the result:
+if hidden, nothing rendered. Missing or deleted translations let the search
+continue. Public page resolution could skip a hidden translation and return
+a fallback even at the hidden translation's own URL. The recommendation is
+to neither link to that URL publicly nor serve fallback through it. A URL
+using a visible fallback slug under the requested language prefix is a
+separate, useful case for regional sites. Backend preview is separate too.
+
+In the tested content chains, positive IDs were tried in order and `0`, if
+included, was used last. Whether `0` should be positional remains open;
+routing and other query paths need separate validation. Floating records
+should remain visible. The form should hide the unused chain field in
+`free` without deleting saved values. Separately, help text in `overlays`
+should explain that adding the default language allows its original content
+to appear as fallback.
+
+The 94510 review requests an Important changelog and suggests Workspaces as
+a workaround; no backport was decided.
 
 **Open questions:**
 
